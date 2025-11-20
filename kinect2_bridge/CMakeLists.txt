@@ -20,14 +20,27 @@ find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(freenect2 REQUIRED)
+find_package(eigen3_cmake_module REQUIRED)
+find_package(Eigen3)
+
+# CPU based depth registration
+if(EIGEN3_FOUND)
+  message(STATUS "CPU based depth registration enabled")
+  include_directories(${EIGEN3_INCLUDE_DIR})
+  add_definitions(-DDEPTH_REG_CPU)
+else()
+  message(STATUS "CPU based depth registration disabled")
+endif()
 
 add_executable(${PROJECT_NAME}_node
 	src/kinect2_bridge.cpp
 )
 
-target_link_libraries(${PROJECT_NAME}_node freenect2)
+link_directories(${freenect2_LIBRARY_DIRS})
+target_link_libraries(${PROJECT_NAME}_node ${freenect2_LIBRARIES})
 
 include_directories(include/kinect2_bridge)
+include_directories(${freenect2_INCLUDE_DIRS})
 
 ament_target_dependencies(${PROJECT_NAME}_node 
                           rclcpp 

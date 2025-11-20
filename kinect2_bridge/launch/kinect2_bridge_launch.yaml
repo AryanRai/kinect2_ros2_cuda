@@ -28,10 +28,10 @@ launch:
           value: false
 
         - name: "depth_method"  
-          value: "default"
+          value: "cpu"
 
         - name: "reg_method"  
-          value: "default"
+          value: "cpu"
 
         - name: "max_depth"  
           value: 12.0
